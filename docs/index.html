@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Exercise without worrying about planning your workouts. PulseBalance takes care of everything. Just put on your workout clothes, lean back, and get started"
+        />
+        <title>
+            Workout with a plan from home or the gym today - PulseBalance
+        </title>
+        <link rel="stylesheet" href="css/index.css" />
+        <script
+            src="https://kit.fontawesome.com/517467af03.js"
+            crossorigin="anonymous"
+        ></script>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+            rel="stylesheet"
+        />
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    </head>
+    <body>
+        <header>
+            <div class="info-slider">
+                <p class="info-paragraph"></p>
+            </div>
+
+            <div class="nav-container">
+                <nav>
+                    <a href="#">
+                        <img
+                            class="logo"
+                            src="images/logo.png"
+                            alt="PulseBalance logo of a heart containing an apple and a dumbbell"
+                        />
+                    </a>
+                    <ul class="nav-menu unordered-list">
+                        <li>
+                            <a href="workout.html">Workouts</a>
+                        </li>
+                        <li>
+                            <a href="#">Nutrition</a>
+                        </li>
+                    </ul>
+                    <ul class="hidden-menu unordered-list">
+                        <li>
+                            <a href="signIn.html">
+                                <i class="fa-regular fa-user"></i>
+                                Sign in
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <i class="fa-regular fa-heart"></i>
+                                Saved workouts
+                            </a>
+                        </li>
+                        <li>
+                            <a href="workout.html">Workouts</a>
+                        </li>
+                        <li>
+                            <a href="#">Nutrition</a>
+                        </li>
+                        <li>
+                            <a href="#">Motivation</a>
+                        </li>
+                        <li>
+                            <a href="#">About us</a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <form class="search-form">
+                    <input
+                        class="search-bar"
+                        type="search"
+                        name="search"
+                        placeholder="search..."
+                    />
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </form>
+
+                <div class="ham-dark-container">
+                    <button class="dark-mode" type="button">Dark mode</button>
+                    <div class="hamburger-menu">
+                        <div class="hamburger-line"></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="background-video">
+                <video
+                    autoplay
+                    muted
+                    controls
+                    loop
+                    src="images/workit.mp4"
+                    width="1520"
+                ></video>
+                <h1 id="heading-home">Balance your body, Boost your pulse</h1>
+                <p class="bookmark-paragraph">
+                    Start your journey
+                    <a href="#plans-heading">here</a>
+                </p>
+            </div>
+        </header>
+
+        <main>
+            <section id="workout-plans-section">
+                <h2 id="plans-heading">Our workout plans</h2>
+                <div id="workout-plans-container">
+                    <button id="previous-plans">
+                        <span class="material-symbols-outlined">
+                            arrow_back_ios_new
+                        </span>
+                    </button>
+                </div>
+                <a href="#">Discover more workout plans here</a>
+            </section>
+
+            <section id="quote-section">
+                <p id="quote-paragraph">
+                    “The body achieves what the mind believes.”
+                </p>
+                <p id="author-paragraph">- Napoleon Hill</p>
+            </section>
+
+            <section class="inspire-section">
+                <p class="inspire-paragraph">Inspire me</p>
+                <div class="inspire-container"></div>
+            </section>
+
+            <aside id="review-container">
+                <div>
+                    <blockquote>
+                        “I've tried many workout programs before, but nothing
+                        has kept me motivated like this one. The structure is
+                        clear, the workouts are effective and fun, and I started
+                        seeing real results faster than I expected. It feels
+                        personal, well-designed, and actually made for real
+                        people with busy schedules not just fitness pros. I
+                        highly recommend it to anyone who wants to get in shape
+                        and stay consistent!”
+                    </blockquote>
+                    <p>-Alison</p>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <p id="review-paragraph">Google review</p>
+                </div>
+                <img
+                    src="images/review.jpg"
+                    alt="a smiling customer outdoors"
+                />
+            </aside>
+
+            <div id="chart-container">
+                <canvas id="myChart"></canvas>
+            </div>
+
+            <div id="cities">
+                <h2>Add, update or delete a city</h2>
+                <form id="cities-form" action="#" method="GET">
+                    <input id="city-id" type="text" placeholder="id" />
+                    <input id="city" type="text" placeholder="city" />
+                    <input
+                        id="population"
+                        type="text"
+                        placeholder="population"
+                    />
+                    <input type="submit" value="Save" />
+                    <input id="delete-button" type="button" value="Delete" />
+                </form>
+                <div id="cities-container"></div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="arrow-container">
+                <a href="#">
+                    <i class="fa-solid fa-arrow-up"></i>
+                </a>
+            </div>
+
+            <div class="footer-container">
+                <div class="contact-follow-container">
+                    <div class="contact-container">
+                        <img
+                            class="logo"
+                            src="images/logo.png"
+                            alt="PulseBalance logo of a heart containing an apple and a dumbbell"
+                        />
+                        <p class="contact-paragraph contact-follow-paragraph">
+                            Contact us
+                        </p>
+                        <a href="mailto:kontakt@pulsebalance.se"
+                            >Email: kontakt@pulsebalance.se</a
+                        >
+                        <a href="tel:+46855512345">Phone: +46 8 555 123 45</a>
+                        <p>Address:</p>
+                        <p>Hälsogatan 12</p>
+                        <p>411 05 Gothenburg</p>
+                        <p>Sweden</p>
+                    </div>
+                    <div>
+                        <p class="follow-paragraph contact-follow-paragraph">
+                            Follow us on social media
+                        </p>
+                        <a
+                            class="follow-link"
+                            href="https://www.instagram.com/"
+                        >
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a class="follow-link" href="https://www.tiktok.com/">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+                        <a class="follow-link" href="https://www.facebook.com/">
+                            <i class="fa-brands fa-facebook"></i>
+                        </a>
+                        <a class="follow-link" href="https://x.com/?lang=sv">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </a>
+                        <a class="follow-link" href="https://se.pinterest.com/">
+                            <i class="fa-brands fa-pinterest"></i>
+                        </a>
+                    </div>
+                </div>
+                <form class="newsletter-form" action="#" method="GET">
+                    <p class="sign-up-paragraph">Sign up for our newsletter!</p>
+                    <div>
+                        <input
+                            class="firstname-input"
+                            type="text"
+                            name="firstname"
+                            placeholder="Firstname"
+                        />
+                        <input
+                            type="text"
+                            name="lastname"
+                            placeholder="Lastname"
+                        />
+                    </div>
+                    <input type="email" name="email" placeholder="Email*" />
+                    <div class="checkbox-container">
+                        <input
+                            class="checkbox-input"
+                            type="checkbox"
+                            name="privacy"
+                        />
+                        I agree to the
+                        <a href="#">Privacy & Cookie Policy</a>
+                    </div>
+                    <button type="submit">Subscribe</button>
+                    <p class="news-paragraph"></p>
+                </form>
+            </div>
+            <p class="copyright-paragraph">
+                &copy; Copyright 2025 Amanda Khalil
+            </p>
+        </footer>
+
+        <script src="JavaScript/index.js"></script>
+        <script src="JavaScript/home.js"></script>
+    </body>
+</html>
